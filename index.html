@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riley Chen :: SDET / Automation Test Engineer</title>
+<meta name="description" content="Riley Chen — Automation Test Engineer & SDET. Portfolio of test frameworks, coverage, and shipped-with-confidence projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   TOKENS
+   ========================================================= */
+:root{
+  --bg:#100F1B;
+  --bg-alt:#181630;
+  --panel:#1C1A38;
+  --pass:#00E39A;
+  --fail:#FF4D6D;
+  --warn:#FFC94A;
+  --violet:#8B7FFF;
+  --text:#F4F2FF;
+  --muted:#928DB8;
+  --border:rgba(244,242,255,.12);
+  --display:'Space Grotesk', sans-serif;
+  --mono:'JetBrains Mono', monospace;
+  --body:'Inter', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  overflow-x:hidden;
+  cursor:default;
+}
+@media (hover:hover) and (pointer:fine){
+  body.cursor-ready, body.cursor-ready a, body.cursor-ready button, body.cursor-ready .project-card{cursor:none;}
+}
+::selection{background:var(--pass);color:#08130E;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
+section{position:relative;padding:140px 0;}
+@media(max-width:700px){section{padding:90px 0;}}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:13px;
+  letter-spacing:.12em;
+  color:var(--pass);
+  text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:18px;
+}
+.eyebrow::before{content:'▸';color:var(--fail);}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em;}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px;}
+.section-sub{color:var(--muted);max-width:520px;font-size:16px;line-height:1.6;margin-bottom:60px;}
+
+/* =========================================================
+   ACCESSIBILITY / FOCUS
+   ========================================================= */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline:2px solid var(--pass);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+/* =========================================================
+   INTRO LOADER
+   ========================================================= */
+#loader{
+  position:fixed;inset:0;z-index:999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.loader-box{
+  width:min(520px, 86vw);
+  font-family:var(--mono);
+  font-size:14px;
+  color:var(--muted);
+}
+.loader-title{color:var(--text);margin-bottom:16px;font-size:13px;}
+.loader-line{
+  min-height:20px;
+  margin-bottom:6px;
+  opacity:0;
+  display:flex;justify-content:space-between;gap:12px;
+  animation:lineIn .25s forwards;
+}
+.loader-status{color:var(--pass);font-weight:700;}
+.loader-status.fail{color:var(--fail);}
+@keyframes lineIn{to{opacity:1;}}
+.loader-bar-track{
+  margin-top:22px;height:4px;background:var(--border);border-radius:2px;overflow:hidden;
+}
+.loader-bar-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--fail),var(--warn),var(--pass));
+  transition:width .4s ease;
+}
+.loader-pct{margin-top:10px;font-size:12px;color:var(--muted);}
+
+/* =========================================================
+   CUSTOM CURSOR (element-inspector style)
+   ========================================================= */
+#cursor-dot, #cursor-box{
+  position:fixed;top:0;left:0;z-index:998;pointer-events:none;
+  transform:translate(-50%,-50%);
+}
+#cursor-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--pass);
+}
+#cursor-box{
+  width:34px;height:34px;
+  border:1.5px dashed var(--violet);
+  border-radius:6px;
+  transition:width .18s ease, height .18s ease, border-color .18s ease, border-radius .18s ease;
+}
+#cursor-box .cursor-label{
+  position:absolute;top:calc(100% + 6px);left:0;
+  font-family:var(--mono);font-size:10px;white-space:nowrap;
+  color:var(--warn);background:var(--panel);
+  padding:2px 6px;border-radius:4px;border:1px solid var(--border);
+  opacity:0;transition:opacity .18s ease;
+}
+#cursor-box.active .cursor-label{opacity:1;}
+#cursor-box.active{border-color:var(--pass);}
+body:not(.cursor-ready) #cursor-dot, body:not(.cursor-ready) #cursor-box{display:none;}
+
+/* =========================================================
+   NAV
+   ========================================================= */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  padding:22px 0;
+  transition:background .3s ease, padding .3s ease, border-color .3s ease;
+  border-bottom:1px solid transparent;
+}
+header.scrolled{
+  background:rgba(16,15,27,.85);
+  backdrop-filter:blur(10px);
+  padding:14px 0;
+  border-color:var(--border);
+}
+nav{display:flex;align-items:center;justify-content:space-between;}
+.logo{
+  font-family:var(--mono);font-weight:700;font-size:17px;
+  display:flex;align-items:center;gap:6px;
+}
+.logo .dot{width:8px;height:8px;border-radius:50%;background:var(--pass);box-shadow:0 0 10px var(--pass);}
+.nav-links{display:flex;gap:34px;font-family:var(--mono);font-size:13px;}
+.nav-links a{position:relative;color:var(--muted);transition:color .2s ease;}
+.nav-links a:hover{color:var(--text);}
+.nav-links a::before{content:attr(data-n);color:var(--fail);margin-right:6px;}
+.nav-cta{
+  font-family:var(--mono);font-size:12px;font-weight:700;
+  border:1px solid var(--pass);color:var(--pass);
+  padding:9px 16px;border-radius:6px;
+  transition:background .2s ease,color .2s ease;
+}
+.nav-cta:hover{background:var(--pass);color:#08130E;}
+.menu-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;}
+.menu-toggle span{width:22px;height:2px;background:var(--text);}
+@media(max-width:800px){
+  .nav-links{
+    position:fixed;top:0;right:0;height:100vh;width:min(280px,80vw);
+    background:var(--bg-alt);flex-direction:column;justify-content:center;
+    padding:0 40px;gap:26px;
+    transform:translateX(100%);transition:transform .35s ease;
+    border-left:1px solid var(--border);
+  }
+  .nav-links.open{transform:translateX(0);}
+  .nav-cta{display:none;}
+  .menu-toggle{display:flex;}
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+#hero{padding-top:200px;}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:50px;}}
+
+.hero-title{
+  font-size:clamp(40px,6vw,72px);
+  line-height:1.02;
+  margin-bottom:22px;
+}
+.hero-title .accent{color:var(--pass);}
+.hero-title .strike{color:var(--fail);text-decoration:line-through;text-decoration-thickness:3px;}
+.hero-desc{color:var(--muted);font-size:17px;line-height:1.7;max-width:480px;margin-bottom:34px;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:44px;}
+.btn{
+  font-family:var(--mono);font-size:13px;font-weight:700;
+  padding:14px 24px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.btn-primary{background:var(--pass);color:#08130E;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--pass);}
+.btn-ghost{border:1px solid var(--border);color:var(--text);}
+.btn-ghost:hover{border-color:var(--violet);transform:translateY(-2px);}
+
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap;}
+.hero-stat b{display:block;font-family:var(--display);font-size:26px;color:var(--text);}
+.hero-stat span{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+
+/* terminal card */
+.terminal{
+  background:var(--panel);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);
+}
+.terminal-head{
+  display:flex;align-items:center;gap:8px;padding:12px 16px;
+  border-bottom:1px solid var(--border);background:rgba(255,255,255,.02);
+}
+.terminal-head span{width:10px;height:10px;border-radius:50%;}
+.terminal-head span:nth-child(1){background:var(--fail);}
+.terminal-head span:nth-child(2){background:var(--warn);}
+.terminal-head span:nth-child(3){background:var(--pass);}
+.terminal-head b{margin-left:8px;font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400;}
+.terminal-body{padding:22px;font-family:var(--mono);font-size:13px;line-height:1.9;color:var(--muted);min-height:230px;}
+.terminal-body .cmd{color:var(--text);}
+.terminal-body .pass{color:var(--pass);}
+.terminal-body .fail{color:var(--fail);}
+.terminal-body .flaky{color:var(--warn);}
+.blink-cursor{display:inline-block;width:8px;height:14px;background:var(--pass);margin-left:4px;animation:blink 1s step-end infinite;vertical-align:middle;}
+@keyframes blink{50%{opacity:0;}}
+
+/* =========================================================
+   REVEAL ON SCROLL
+   ========================================================= */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
+[data-reveal].in-view{opacity:1;transform:translateY(0);}
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start;}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr;}}
+.about-card{
+  background:var(--bg-alt);border:1px solid var(--border);border-radius:14px;padding:26px;
+  font-family:var(--mono);font-size:13px;color:var(--muted);
+}
+.about-card .assert{color:var(--pass);}
+.about-text p{color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:18px;}
+.about-text strong{color:var(--text);}
+.tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+.tag{
+  font-family:var(--mono);font-size:12px;color:var(--violet);
+  border:1px solid var(--border);padding:7px 12px;border-radius:20px;
+}
+
+/* =========================================================
+   SKILLS / COVERAGE
+   ========================================================= */
+.coverage-list{display:flex;flex-direction:column;gap:22px;}
+.coverage-row{display:grid;grid-template-columns:200px 1fr 56px;align-items:center;gap:16px;}
+@media(max-width:600px){.coverage-row{grid-template-columns:1fr;gap:8px;}}
+.coverage-name{font-family:var(--mono);font-size:14px;}
+.coverage-track{height:10px;border-radius:6px;background:var(--bg-alt);border:1px solid var(--border);overflow:hidden;}
+.coverage-fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--violet),var(--pass));transition:width 1.1s cubic-bezier(.16,1,.3,1);}
+.coverage-pct{font-family:var(--mono);font-size:13px;color:var(--pass);text-align:right;}
+
+/* =========================================================
+   PROJECTS
+   ========================================================= */
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;}
+@media(max-width:800px){.project-grid{grid-template-columns:1fr;}}
+.project-card{
+  background:var(--bg-alt);border:1px solid var(--border);border-radius:16px;padding:28px;
+  transition:transform .25s ease, border-color .25s ease;
+  position:relative;overflow:hidden;
+}
+.project-card:hover{transform:translateY(-6px);border-color:var(--violet);}
+.project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px;}
+.project-title{font-family:var(--display);font-size:20px;}
+.status-pill{
+  font-family:var(--mono);font-size:11px;font-weight:700;padding:5px 10px;border-radius:20px;
+  white-space:nowrap;
+}
+.status-pass{background:rgba(0,227,154,.12);color:var(--pass);border:1px solid rgba(0,227,154,.4);}
+.status-flaky{background:rgba(255,201,74,.12);color:var(--warn);border:1px solid rgba(255,201,74,.4);}
+.project-desc{color:var(--muted);font-size:14.5px;line-height:1.7;margin-bottom:18px;}
+.project-meta{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:18px;}
+.project-meta div b{display:block;font-family:var(--display);font-size:18px;color:var(--text);}
+.project-meta div span{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;}
+.stack-row{display:flex;flex-wrap:wrap;gap:8px;}
+.stack-row span{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--border);padding:4px 9px;border-radius:6px;}
+
+/* =========================================================
+   EXPERIENCE / PIPELINE
+   ========================================================= */
+.pipeline{position:relative;padding-left:40px;}
+.pipeline::before{
+  content:'';position:absolute;left:9px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--pass),var(--violet),var(--border));
+}
+.pipe-item{position:relative;padding-bottom:48px;}
+.pipe-item:last-child{padding-bottom:0;}
+.pipe-dot{
+  position:absolute;left:-40px;top:2px;width:20px;height:20px;border-radius:50%;
+  background:var(--bg-alt);border:2px solid var(--pass);display:flex;align-items:center;justify-content:center;
+}
+.pipe-dot::after{content:'';width:7px;height:7px;background:var(--pass);border-radius:50%;}
+.pipe-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+.pipe-role{font-family:var(--display);font-size:19px;}
+.pipe-time{font-family:var(--mono);font-size:12px;color:var(--muted);}
+.pipe-org{color:var(--violet);font-family:var(--mono);font-size:13px;margin-bottom:10px;}
+.pipe-desc{color:var(--muted);font-size:15px;line-height:1.7;max-width:640px;}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr;}}
+.contact-form{display:flex;flex-direction:column;gap:16px;}
+.field label{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:8px;}
+.field input, .field textarea{
+  width:100%;background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;
+  padding:13px 14px;color:var(--text);font-family:var(--body);font-size:14px;
+  transition:border-color .2s ease;
+}
+.field input:focus, .field textarea:focus{border-color:var(--pass);outline:none;}
+.field textarea{resize:vertical;min-height:120px;}
+.submit-btn{
+  font-family:var(--mono);font-weight:700;font-size:13px;background:var(--pass);color:#08130E;
+  border:none;padding:15px 20px;border-radius:8px;cursor:pointer;transition:transform .2s ease;
+  align-self:flex-start;
+}
+.submit-btn:hover{transform:translateY(-2px);}
+.submit-result{font-family:var(--mono);font-size:13px;color:var(--pass);min-height:18px;}
+.contact-side{font-family:var(--mono);}
+.contact-side a{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--text);margin-bottom:14px;transition:color .2s ease;}
+.contact-side a:hover{color:var(--pass);}
+.contact-side p{color:var(--muted);font-size:14px;line-height:1.8;margin-top:20px;max-width:360px;}
+
+footer{border-top:1px solid var(--border);padding:34px 0;}
+.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:12px;color:var(--muted);}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  [data-reveal]{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ INTRO LOADER ============ -->
+<div id="loader">
+  <div class="loader-box">
+    <div class="loader-title">$ npm run test:suite -- --site=riley-chen.dev</div>
+    <div id="loader-lines"></div>
+    <div class="loader-bar-track"><div class="loader-bar-fill" id="loader-bar"></div></div>
+    <div class="loader-pct" id="loader-pct">0% coverage</div>
+  </div>
+</div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div id="cursor-dot"></div>
+<div id="cursor-box"><span class="cursor-label" id="cursor-label">x:0 y:0</span></div>
+
+<!-- ============ NAV ============ -->
+<header id="site-header">
+  <div class="wrap">
+    <nav>
+      <a href="#hero" class="logo"><span class="dot"></span>RC_QA</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" data-n="01">About</a></li>
+        <li><a href="#skills" data-n="02">Coverage</a></li>
+        <li><a href="#projects" data-n="03">Suites</a></li>
+        <li><a href="#experience" data-n="04">Pipeline</a></li>
+        <li><a href="#contact" data-n="05">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Run a test →</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section id="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">SDET / Automation Test Engineer</div>
+        <h1 class="hero-title">If it <span class="strike">works on my machine</span><br>it ships with an <span class="accent">assertion.</span></h1>
+        <p class="hero-desc">I'm Riley Chen. I build automation frameworks that catch bugs before your users do — turning "we think it works" into "we proved it works," release after release.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View test suites ↓</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>1,200+</b><span>Automated tests written</span></div>
+          <div class="hero-stat"><b>94%</b><span>Avg. suite coverage</span></div>
+          <div class="hero-stat"><b>6x</b><span>Faster regression cycles</span></div>
+        </div>
+      </div>
+
+      <div class="terminal" data-reveal>
+        <div class="terminal-head"><span></span><span></span><span></span><b>test-runner — zsh</b></div>
+        <div class="terminal-body" id="hero-terminal"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-card" data-reveal>
+        <div>describe('Riley Chen', () =&gt; {</div>
+        <div>&nbsp;&nbsp;it('ships quality software', () =&gt; {</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="assert">expect(bugs_found_before_prod).toBeGreaterThan(0);</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="assert">expect(manual_regression_hours).toBe(0);</span></div>
+        <div>&nbsp;&nbsp;});</div>
+        <div>});</div>
+      </div>
+      <div class="about-text" data-reveal>
+        <h2>About</h2>
+        <p><strong>5+ years</strong> turning fragile manual test cycles into fast, reliable automated pipelines. I've worked across e-commerce, fintech, and SaaS products — wherever a broken checkout or a silent API regression is expensive.</p>
+        <p>My approach: automate the boring and repetitive, keep humans focused on exploratory testing and edge cases a script would never think to try. I care as much about <strong>flaky-test hygiene</strong> and readable failure reports as I do about raw coverage numbers.</p>
+        <div class="tag-row">
+          <span class="tag">Robot Framework</span>
+          <span class="tag">Test Strategy</span>
+          <span class="tag">CI/CD Integration</span>
+          <span class="tag">API Testing</span>
+          <span class="tag">Performance Testing</span>
+          <span class="tag">Mentoring QA teams</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS / COVERAGE ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="eyebrow" data-reveal>Coverage report</div>
+      <h2 data-reveal>Tools I run in production</h2>
+      <p class="section-sub" data-reveal>Not just familiarity — hours logged, frameworks built from scratch, and bugs actually caught.</p>
+      <div class="coverage-list" id="coverage-list">
+        <div class="coverage-row" data-reveal data-pct="97"><div class="coverage-name">Robot Framework</div><div class="coverage-track"><div class="coverage-fill"></div></div><div class="coverage-pct">97%</div></div>
+        <div class="coverage-row" data-reveal data-pct="96"><div class="coverage-name">Playwright / WebDriver</div><div class="coverage-track"><div class="coverage-fill"></div></div><div class="coverage-pct">96%</div></div>
+        <div class="coverage-row" data-reveal data-pct="92"><div class="coverage-name">Cypress</div><div class="coverage-track"><div class="coverage-fill"></div></div><div class="coverage-pct">92%</div></div>
+        <div class="coverage-row" data-reveal data-pct="90"><div class="coverage-name">API Testing (REST Assured / Postman)</div><div class="coverage-track"><div class="coverage-fill"></div></div><div class="coverage-pct">90%</div></div>
+        <div class="coverage-row" data-reveal data-pct="88"><div class="coverage-name">CI/CD (Jenkins / GitHub Actions)</div><div class="coverage-track"><div class="coverage-fill"></div></div><div class="coverage-pct">88%</div></div>
+        <div class="coverage-row" data-reveal data-pct="93"><div class="coverage-name">Python / TypeScript</div><div class="coverage-track"><div class="coverage-fill"></div></div><div class="coverage-pct">93%</div></div>
+        <div class="coverage-row" data-reveal data-pct="76"><div class="coverage-name">Performance (k6 / JMeter)</div><div class="coverage-track"><div class="coverage-fill"></div></div><div class="coverage-pct">76%</div></div>
+        <div class="coverage-row" data-reveal data-pct="84"><div class="coverage-name">Appium (Mobile)</div><div class="coverage-track"><div class="coverage-fill"></div></div><div class="coverage-pct">84%</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow" data-reveal>Test suites</div>
+      <h2 data-reveal>Selected work</h2>
+      <p class="section-sub" data-reveal>A few frameworks and suites I've built, owned, and kept green.</p>
+      <div class="project-grid">
+        <div class="project-card" data-reveal>
+          <div class="project-top"><div class="project-title">Checkout Regression Suite</div><span class="status-pill status-pass">✓ PASSING</span></div>
+          <p class="project-desc">End-to-end Playwright suite covering the full purchase funnel across 4 locales. Replaced an 18-hour manual regression cycle before every release.</p>
+          <div class="project-meta">
+            <div><b>450</b><span>Test cases</span></div>
+            <div><b>96%</b><span>Pass rate</span></div>
+            <div><b>70%</b><span>QA time saved</span></div>
+          </div>
+          <div class="stack-row"><span>Robot Framework</span><span>Playwright</span><span>GitHub Actions</span></div>
+        </div>
+
+        <div class="project-card" data-reveal>
+          <div class="project-top"><div class="project-title">API Contract Framework</div><span class="status-pill status-pass">✓ PASSING</span></div>
+          <p class="project-desc">REST Assured framework that runs on every pull request, catching breaking schema changes before they reach staging.</p>
+          <div class="project-meta">
+            <div><b>300+</b><span>Endpoints covered</span></div>
+            <div><b>&lt;4min</b><span>Suite runtime</span></div>
+            <div><b>0</b><span>Prod schema breaks since</span></div>
+          </div>
+          <div class="stack-row"><span>Java</span><span>REST Assured</span><span>Jenkins</span></div>
+        </div>
+
+        <div class="project-card" data-reveal>
+          <div class="project-top"><div class="project-title">Cross-Platform Mobile Suite</div><span class="status-pill status-flaky">⚠ 1 FLAKY (fixed)</span></div>
+          <p class="project-desc">Appium suite running iOS and Android in parallel. Cut a 3-hour serial run down to 25 minutes, and diagnosed a device-farm flake others had shrugged off for months.</p>
+          <div class="project-meta">
+            <div><b>3hr → 25m</b><span>Runtime</span></div>
+            <div><b>2</b><span>Platforms</span></div>
+            <div><b>210</b><span>Test cases</span></div>
+          </div>
+          <div class="stack-row"><span>Appium</span><span>Python</span><span>BrowserStack</span></div>
+        </div>
+
+        <div class="project-card" data-reveal>
+          <div class="project-top"><div class="project-title">Black Friday Load Test</div><span class="status-pill status-pass">✓ PASSING</span></div>
+          <p class="project-desc">k6 load test simulating 10,000 concurrent checkouts. Found a connection-pool bottleneck three weeks before launch — fixed with zero incident on the day.</p>
+          <div class="project-meta">
+            <div><b>10k</b><span>Concurrent users</span></div>
+            <div><b>1</b><span>Bottleneck found</span></div>
+            <div><b>0</b><span>Incidents on launch day</span></div>
+          </div>
+          <div class="stack-row"><span>k6</span><span>Grafana</span><span>AWS</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE / PIPELINE ============ -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="eyebrow" data-reveal>Build pipeline</div>
+      <h2 data-reveal>Experience</h2>
+      <p class="section-sub" data-reveal>Every stage green before moving to the next.</p>
+      <div class="pipeline">
+        <div class="pipe-item" data-reveal>
+          <div class="pipe-dot"></div>
+          <div class="pipe-head"><div class="pipe-role">Senior SDET</div><div class="pipe-time">2023 — Present</div></div>
+          <div class="pipe-org">Northwind Retail</div>
+          <p class="pipe-desc">Own the automation strategy for a 40-engineer product org. Built the Playwright framework now used across 6 squads and cut release-blocking regressions by 80%.</p>
+        </div>
+        <div class="pipe-item" data-reveal>
+          <div class="pipe-dot"></div>
+          <div class="pipe-head"><div class="pipe-role">Automation Engineer</div><div class="pipe-time">2021 — 2023</div></div>
+          <div class="pipe-org">Fintra Payments</div>
+          <p class="pipe-desc">Migrated a legacy Selenium suite to Cypress, introduced API-level testing, and stood up CI gating that made "green build = safe to deploy" actually true.</p>
+        </div>
+        <div class="pipe-item" data-reveal>
+          <div class="pipe-dot"></div>
+          <div class="pipe-head"><div class="pipe-role">QA Engineer</div><div class="pipe-time">2019 — 2021</div></div>
+          <div class="pipe-org">Loopcart</div>
+          <p class="pipe-desc">Started as manual QA, taught myself automation on the side, and shipped the team's first automated smoke suite within 6 months.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div data-reveal>
+        <div class="eyebrow">New test case</div>
+        <h2>Let's talk testing</h2>
+        <p class="section-sub" style="margin-bottom:26px;">Open to SDET / automation roles and framework-consulting projects. Fill in the form below — I run it manually, no bot involved.</p>
+        <form class="contact-form" id="contact-form">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Jane Doe"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="jane@company.com"></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="What are we testing?"></textarea></div>
+          <button type="submit" class="submit-btn">Run test →</button>
+          <div class="submit-result" id="submit-result"></div>
+        </form>
+      </div>
+      <div class="contact-side" data-reveal>
+        <a href="mailto:riley.chen@example.com">✉ riley.chen@example.com</a>
+        <a href="https://github.com/" target="_blank" rel="noopener">↗ github.com/rileychen</a>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener">↗ linkedin.com/in/rileychen</a>
+        <p>Based in remote-friendly territory, usually working across US/EU hours. Replies within 1–2 business days — tested and verified.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© 2026 Riley Chen — build passing on main</span>
+    <span>Made with care, coffee, and zero flaky assertions</span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   INTRO LOADER SEQUENCE
+   ========================================================= */
+const loaderLines = [
+  {text:'▸ boot_environment.spec', status:'PASS'},
+  {text:'▸ load_fonts.spec', status:'PASS'},
+  {text:'▸ init_cursor_engine.spec', status:'PASS'},
+  {text:'▸ mount_hero.spec', status:'PASS'},
+  {text:'▸ wire_scroll_observers.spec', status:'PASS'},
+];
+const linesEl = document.getElementById('loader-lines');
+const barEl = document.getElementById('loader-bar');
+const pctEl = document.getElementById('loader-pct');
+const loaderEl = document.getElementById('loader');
+
+function runLoader(i){
+  if(i >= loaderLines.length){
+    setTimeout(()=>{
+      loaderEl.classList.add('hidden');
+      document.body.classList.add('cursor-ready');
+      startHeroTerminal();
+    }, 350);
+    return;
+  }
+  const row = document.createElement('div');
+  row.className = 'loader-line';
+  row.style.animationDelay = '0s';
+  row.innerHTML = `<span>${loaderLines[i].text}</span><span class="loader-status">${loaderLines[i].status}</span>`;
+  linesEl.appendChild(row);
+  const pct = Math.round(((i+1)/loaderLines.length)*100);
+  barEl.style.width = pct + '%';
+  pctEl.textContent = pct + '% coverage';
+  setTimeout(()=>runLoader(i+1), 260);
+}
+// prefers-reduced-motion: skip long loader
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduceMotion){
+  loaderEl.classList.add('hidden');
+  document.body.classList.add('cursor-ready');
+} else {
+  setTimeout(()=>runLoader(0), 250);
+}
+
+/* =========================================================
+   HERO TERMINAL TYPE-IN
+   ========================================================= */
+function startHeroTerminal(){
+  const el = document.getElementById('hero-terminal');
+  const script = [
+    {t:'<span class="cmd">$ npx test-runner run --suite=career</span>', d:400},
+    {t:'▸ built_1200_automated_tests ...... <span class="pass">PASS</span>', d:500},
+    {t:'▸ reduced_regression_time_6x ...... <span class="pass">PASS</span>', d:500},
+    {t:'▸ caught_bug_before_prod ........... <span class="pass">PASS</span>', d:500},
+    {t:'▸ survived_flaky_test_debugging .... <span class="flaky">FLAKY→FIXED</span>', d:600},
+    {t:'<br>✔ 4 passed · 0 failed · 94% coverage', d:0},
+  ];
+  let i = 0;
+  function next(){
+    if(i >= script.length){
+      el.innerHTML += '<span class="blink-cursor"></span>';
+      return;
+    }
+    const p = document.createElement('div');
+    p.innerHTML = script[i].t;
+    el.appendChild(p);
+    i++;
+    setTimeout(next, script[i-1].d);
+  }
+  next();
+}
+
+/* =========================================================
+   CUSTOM CURSOR
+   ========================================================= */
+const dot = document.getElementById('cursor-dot');
+const box = document.getElementById('cursor-box');
+const label = document.getElementById('cursor-label');
+let mx = 0, my = 0, bx = 0, by = 0;
+
+window.addEventListener('mousemove', (e)=>{
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+  label.textContent = `x:${mx} y:${my}`;
+});
+
+function raf(){
+  bx += (mx - bx) * 0.18;
+  by += (my - by) * 0.18;
+  box.style.left = bx + 'px'; box.style.top = by + 'px';
+  requestAnimationFrame(raf);
+}
+raf();
+
+const interactive = 'a, button, .project-card, input, textarea';
+document.addEventListener('mouseover', (e)=>{
+  if(e.target.closest(interactive)){
+    box.classList.add('active');
+    const tag = e.target.closest(interactive).tagName.toLowerCase();
+    label.dataset.locked = tag;
+  }
+});
+document.addEventListener('mouseout', (e)=>{
+  if(e.target.closest(interactive) && !e.relatedTarget?.closest?.(interactive)){
+    box.classList.remove('active');
+  }
+});
+
+/* =========================================================
+   NAV: scroll state + mobile toggle
+   ========================================================= */
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', ()=>{
+  header.classList.toggle('scrolled', window.scrollY > 40);
+});
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+menuToggle.addEventListener('click', ()=>{
+  const open = navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open);
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
+  navLinks.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', false);
+}));
+
+/* Explicit smooth-scroll for every in-page link (nav, hero CTAs, etc.)
+   instead of relying on default anchor navigation, which can behave
+   inconsistently inside sandboxed preview frames. */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    const id = a.getAttribute('href');
+    const target = document.querySelector(id);
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'});
+    }
+  });
+});
+
+/* =========================================================
+   SCROLL REVEAL
+   ========================================================= */
+const revealEls = document.querySelectorAll('[data-reveal]');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach((entry, idx)=>{
+    if(entry.isIntersecting){
+      setTimeout(()=>entry.target.classList.add('in-view'), (idx % 4) * 90);
+      io.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+/* =========================================================
+   COVERAGE BARS
+   ========================================================= */
+const coverageRows = document.querySelectorAll('.coverage-row');
+const covIo = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const fill = entry.target.querySelector('.coverage-fill');
+      fill.style.width = entry.target.dataset.pct + '%';
+      covIo.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.4});
+coverageRows.forEach(el=>covIo.observe(el));
+
+/* =========================================================
+   CONTACT FORM (client-side only — wire to a backend/Formspree
+   endpoint to actually receive messages)
+   ========================================================= */
+const form = document.getElementById('contact-form');
+const result = document.getElementById('submit-result');
+const nameInput = document.getElementById('name');
+const emailInput = document.getElementById('email');
+const messageInput = document.getElementById('message');
+
+form.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const message = messageInput.value.trim();
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  if(!name || !emailOk || !message){
+    result.style.color = 'var(--fail)';
+    result.textContent = '✘ FAIL — please fill in name, a valid email, and a message.';
+    return;
+  }
+
+  const submitBtn = form.querySelector('.submit-btn');
+  submitBtn.disabled = true;
+  result.style.color = 'var(--warn)';
+  result.textContent = '▸ RUNNING — sending message...';
+
+  fetch('https://formspree.io/f/xppzaqde', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: new FormData(form)
+  })
+  .then(res => {
+    if(res.ok){
+      result.style.color = 'var(--pass)';
+      result.textContent = '✔ PASS — message sent. I\'ll reply within 1–2 business days.';
+      form.reset();
+    } else {
+      result.style.color = 'var(--fail)';
+      result.textContent = '✘ FAIL — something went wrong. Try emailing me directly instead.';
+    }
+  })
+  .catch(() => {
+    result.style.color = 'var(--fail)';
+    result.textContent = '✘ FAIL — network error. Try emailing me directly instead.';
+  })
+  .finally(() => {
+    submitBtn.disabled = false;
+  });
+});
+</script>
+</body>
+</html>
