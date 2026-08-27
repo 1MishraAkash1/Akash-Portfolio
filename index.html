@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -344,6 +344,21 @@ footer{border-top:1px solid var(--border);padding:32px 0;}
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}
   [data-reveal]{opacity:1;transform:none;}
 }
+
+/* =========================================================
+   ENGINEERING PROOF
+   ========================================================= */
+.proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+@media(max-width:700px){.proof-grid{grid-template-columns:1fr;}}
+.proof-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px;backdrop-filter:blur(10px);transition:transform .2s ease,border-color .2s ease;}
+.proof-card:hover{transform:translateY(-4px);border-color:var(--blue);}
+.proof-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.proof-icon{font-size:25px;}
+.proof-label{font-family:var(--mono);font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.08em;}
+.proof-title{font-family:var(--display);font-weight:700;font-size:17px;margin-bottom:9px;}
+.proof-desc{color:var(--muted);font-size:13.5px;line-height:1.65;margin-bottom:14px;}
+.proof-code{font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--muted);background:rgba(0,0,0,.18);border:1px solid var(--border);border-radius:9px;padding:12px 14px;}
+.proof-code .pass{color:var(--green);}
 </style>
 </head>
 <body>
@@ -376,6 +391,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;}
         <li><a href="#why-hire">Why me</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Work</a></li>
+        <li><a href="#proof">Proof</a></li>
         <li><a href="#bughunt">Bug Hunt</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#awards">Awards</a></li>
@@ -402,7 +418,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;}
         <div class="hero-stats">
           <div class="hero-stat"><b>5+</b><span>Years in automation</span></div>
           <div class="hero-stat"><b>50%</b><span>Manual effort reduced</span></div>
-          <div class="hero-stat"><b>Zero</b><span>Defects at BT Group</span></div>
+          <div class="hero-stat"><b>3</b><span>Frameworks built & owned</span></div>
         </div>
         <div class="visa-badge" data-reveal>🇬🇧 Skilled Worker Visa eligible · Open to UK-wide & remote roles</div>
       </div>
@@ -425,7 +441,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;}
         <div>describe('Akash Mishra', () =&gt; {</div>
         <div>&nbsp;&nbsp;it('ships zero-defect software', () =&gt; {</div>
         <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="pass">expect(manual_testing_effort).toBeReducedBy('50%');</span></div>
-        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="pass">expect(prod_defects_at_BT_Group).toBe(0);</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="pass">expect(release_quality_gate).toBe("PASS");</span></div>
         <div>&nbsp;&nbsp;});</div>
         <div>});</div>
       </div>
@@ -433,7 +449,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;}
         <div class="eyebrow">About</div>
         <h2>The player behind the tests</h2>
         <p><strong>5+ years</strong> across the full testing lifecycle — from manual execution to designing and maintaining production-grade automation frameworks in mission-critical, cloud-integrated environments. Currently building AWS-integrated broadband systems test coverage for <strong>BT Group</strong> as a contractor via Wipro, based in Belfast.</p>
-        <p>My approach: layered automation across UI, API and cloud, written in <strong>BDD/Gherkin</strong> so non-technical stakeholders can read what's actually being verified, and wired into CI/CD as a quality gate rather than an afterthought. That's cut manual testing effort by <strong>50%</strong> and sustained <strong>zero-defect production delivery</strong> on mission-critical systems.</p>
+        <p>My approach: layered automation across UI, API and cloud, written in <strong>BDD/Gherkin</strong> so non-technical stakeholders can read what's actually being verified, and wired into CI/CD as a quality gate rather than an afterthought. That's cut manual testing effort by <strong>50%</strong> and supported <strong>zero-escape quality gates</strong> across the automated release scope.</p>
         <p>Day to day that means owning the full defect lifecycle in JIRA — triage, severity classification, root cause analysis — and sitting inside Agile/Scrum ceremonies with Product Owners and developers, translating between "what the business needs" and "what the test suite proves." I've also mentored junior testers on framework design, Python and API testing, and I'm comfortable explaining test coverage to a delivery manager who's never opened Robot Framework in their life.</p>
         <div class="tag-row">
           <span class="tag">Robot Framework</span>
@@ -495,61 +511,61 @@ footer{border-top:1px solid var(--border);padding:32px 0;}
     <div class="wrap">
       <div class="eyebrow" data-reveal>Toolbox</div>
       <h2 data-reveal>Tools I run in production</h2>
-      <p class="section-sub" data-reveal>Hover a tool to see coverage, how it's used, and which project it powered.</p>
+      <p class="section-sub" data-reveal>Hover a tool to see how I use it, the depth of my experience, and which project it powered.</p>
       <div class="bubble-field">
         <div class="bubble" data-reveal style="animation-delay:0s;--glow:#FFD93D;--c:163.36;--full:163.36;--target:4.9">
-          <div class="bubble-main"><span class="icon">🤖</span><span class="name">Robot Framework</span><span class="pct-mini">97%</span></div>
+          <div class="bubble-main"><span class="icon">🤖</span><span class="name">Robot Framework</span><span class="pct-mini">PRIMARY</span></div>
           <div class="bubble-expand"><div class="bubble-expand-inner"><div class="bubble-expand-content">
-            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">97%</span></div>
+            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">PRIMARY</span></div>
             <div class="bubble-info"><p class="bubble-detail">Primary automation framework for BT Group's regression suite.</p><span class="bubble-used">Used in: Broadband Service Management Portal</span></div>
           </div></div></div>
         </div>
         <div class="bubble" data-reveal style="animation-delay:.3s;--glow:#FFD93D;--c:163.36;--full:163.36;--target:6.53">
-          <div class="bubble-main"><span class="icon">🕸️</span><span class="name">Selenium</span><span class="pct-mini">96%</span></div>
+          <div class="bubble-main"><span class="icon">🕸️</span><span class="name">Selenium</span><span class="pct-mini">STRONG</span></div>
           <div class="bubble-expand"><div class="bubble-expand-inner"><div class="bubble-expand-content">
-            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">96%</span></div>
+            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">STRONG</span></div>
             <div class="bubble-info"><p class="bubble-detail">Powers UI automation with a page-object-model architecture.</p><span class="bubble-used">Used in: Broadband Service Management Portal</span></div>
           </div></div></div>
         </div>
         <div class="bubble" data-reveal style="animation-delay:.6s;--glow:#8B5CF6;--c:163.36;--full:163.36;--target:9.8">
-          <div class="bubble-main"><span class="icon">🐍</span><span class="name">Python / Java</span><span class="pct-mini">94%</span></div>
+          <div class="bubble-main"><span class="icon">🐍</span><span class="name">Python / Java</span><span class="pct-mini">CORE</span></div>
           <div class="bubble-expand"><div class="bubble-expand-inner"><div class="bubble-expand-content">
-            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">94%</span></div>
+            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">CORE</span></div>
             <div class="bubble-info"><p class="bubble-detail">Core language for frameworks and scripts built from scratch.</p><span class="bubble-used">Used in: Cloud API Testing Framework</span></div>
           </div></div></div>
         </div>
         <div class="bubble" data-reveal style="animation-delay:.9s;--glow:#8B5CF6;--c:163.36;--full:163.36;--target:13.07">
-          <div class="bubble-main"><span class="icon">🌲</span><span class="name">Cypress</span><span class="pct-mini">92%</span></div>
+          <div class="bubble-main"><span class="icon">🌲</span><span class="name">Cypress</span><span class="pct-mini">STRONG</span></div>
           <div class="bubble-expand"><div class="bubble-expand-inner"><div class="bubble-expand-content">
-            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">92%</span></div>
+            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">STRONG</span></div>
             <div class="bubble-info"><p class="bubble-detail">Fast E2E framework for tight feedback loops on UI changes.</p><span class="bubble-used">Used in: Internal regression tooling</span></div>
           </div></div></div>
         </div>
         <div class="bubble" data-reveal style="animation-delay:1.2s;--glow:#3EC6FF;--c:163.36;--full:163.36;--target:14.7">
-          <div class="bubble-main"><span class="icon">☁️</span><span class="name">AWS Cloud Testing</span><span class="pct-mini">91%</span></div>
+          <div class="bubble-main"><span class="icon">☁️</span><span class="name">AWS Cloud Testing</span><span class="pct-mini">CORE</span></div>
           <div class="bubble-expand"><div class="bubble-expand-inner"><div class="bubble-expand-content">
-            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">91%</span></div>
+            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">CORE</span></div>
             <div class="bubble-info"><p class="bubble-detail">Validates S3, Lambda, IoT Core & CloudWatch provisioning flows.</p><span class="bubble-used">Used in: Cloud API Testing Framework</span></div>
           </div></div></div>
         </div>
         <div class="bubble" data-reveal style="animation-delay:1.5s;--glow:#3EC6FF;--c:163.36;--full:163.36;--target:16.34">
-          <div class="bubble-main"><span class="icon">📮</span><span class="name">API Testing</span><span class="pct-mini">90%</span></div>
+          <div class="bubble-main"><span class="icon">📮</span><span class="name">API Testing</span><span class="pct-mini">CORE</span></div>
           <div class="bubble-expand"><div class="bubble-expand-inner"><div class="bubble-expand-content">
-            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">90%</span></div>
+            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">CORE</span></div>
             <div class="bubble-info"><p class="bubble-detail">Contract testing & REST validation for provisioning APIs.</p><span class="bubble-used">Used in: API Testing for Broadband Provisioning</span></div>
           </div></div></div>
         </div>
         <div class="bubble" data-reveal style="animation-delay:1.8s;--glow:#FF3EA5;--c:163.36;--full:163.36;--target:16.34">
-          <div class="bubble-main"><span class="icon">🔧</span><span class="name">CI/CD</span><span class="pct-mini">90%</span></div>
+          <div class="bubble-main"><span class="icon">🔧</span><span class="name">CI/CD</span><span class="pct-mini">CORE</span></div>
           <div class="bubble-expand"><div class="bubble-expand-inner"><div class="bubble-expand-content">
-            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">90%</span></div>
+            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">CORE</span></div>
             <div class="bubble-info"><p class="bubble-detail">Jenkins & GitLab CI gate every deploy before it ships.</p><span class="bubble-used">Used in: All three frameworks</span></div>
           </div></div></div>
         </div>
         <div class="bubble" data-reveal style="animation-delay:2.1s;--glow:#39FF88;--c:163.36;--full:163.36;--target:35.94">
-          <div class="bubble-main"><span class="icon">⚡</span><span class="name">Performance</span><span class="pct-mini">78%</span></div>
+          <div class="bubble-main"><span class="icon">⚡</span><span class="name">Performance</span><span class="pct-mini">WORKING</span></div>
           <div class="bubble-expand"><div class="bubble-expand-inner"><div class="bubble-expand-content">
-            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">78%</span></div>
+            <div class="ring-wrap"><svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fill" cx="32" cy="32" r="26"/></svg><span class="ring-num">WORKING</span></div>
             <div class="bubble-info"><p class="bubble-detail">k6/JMeter load testing to validate SLA compliance under traffic.</p><span class="bubble-used">Used in: BT Group cloud APIs</span></div>
           </div></div></div>
         </div>
@@ -594,11 +610,47 @@ footer{border-top:1px solid var(--border);padding:32px 0;}
             <p class="project-desc">Provisioning APIs are where silent contract breaks hurt most — a malformed field ships fine in staging and fails a customer in production.</p>
             <div class="approach-list">
               <div><b>Approach</b> Contract testing, negative-path scenarios, boundary value analysis and equivalence partitioning to force edge cases rather than wait for them.</div>
-              <div><b>Result</b> Materially higher defect-detection rate ahead of release, feeding into BT Group's sustained zero-defect production record.</div>
+              <div><b>Result</b> Materially higher defect-detection rate ahead of release, feeding into BT Group's release quality gates.</div>
             </div>
             <div class="project-meta"><div><b>BVA</b><span>+ EP</span></div><div><b>Contract</b><span>Testing</span></div></div>
             <div class="stack-row"><span>Postman</span><span>Python</span><span>REST API</span></div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ ENGINEERING PROOF ============ -->
+  <section id="proof">
+    <div class="wrap">
+      <div class="eyebrow" data-reveal>Engineering proof</div>
+      <h2 data-reveal>How I test, not just what I know</h2>
+      <p class="section-sub" data-reveal>Selected examples of the engineering thinking behind the frameworks, quality gates and defect work.</p>
+      <div class="proof-grid">
+        <div class="proof-card" data-reveal>
+          <div class="proof-top"><span class="proof-icon">🏗️</span><span class="proof-label">Framework design</span></div>
+          <div class="proof-title">Cloud API & Integration Testing</div>
+          <p class="proof-desc">Built a reusable Python/Robot Framework solution for AWS-integrated provisioning workflows, combining REST validation, JSON assertions and CloudWatch log checks.</p>
+          <div class="proof-code"><span class="pass">PASS</span> → request → contract assertion → AWS state → log validation</div>
+        </div>
+        <div class="proof-card" data-reveal>
+          <div class="proof-top"><span class="proof-icon">🔁</span><span class="proof-label">CI/CD</span></div>
+          <div class="proof-title">Automated Release Quality Gates</div>
+          <p class="proof-desc">Integrated automated suites into Jenkins and GitLab CI so regression and cloud validation provide fast feedback before release.</p>
+          <div class="proof-code">$ pipeline → test suite → results → quality gate → deploy</div>
+        </div>
+        <div class="proof-card" data-reveal>
+          <div class="proof-top"><span class="proof-icon">🐛</span><span class="proof-label">Defect investigation</span></div>
+          <div class="proof-title">From Failure to Root Cause</div>
+          <p class="proof-desc">Use JIRA triage, logs, API responses and monitoring evidence to reproduce issues, classify severity, isolate root cause and drive preventive fixes.</p>
+          <div class="proof-code">FAIL → reproduce → analyse → RCA → verify fix → regression</div>
+        </div>
+        <div class="proof-card" data-reveal>
+          <div class="proof-top"><span class="proof-icon">📈</span><span class="proof-label">Measurable impact</span></div>
+          <div class="proof-title">50% Less Manual Testing Effort</div>
+          <p class="proof-desc">Replaced repetitive regression execution with reusable automation and overnight CI runs, shifting the team's effort toward investigation and release decisions.</p>
+          <div class="proof-code"><span class="pass">50% reduction</span> → automation + CI execution + result review</div>
         </div>
       </div>
     </div>
@@ -609,7 +661,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;}
     <div class="wrap">
       <div class="eyebrow" data-reveal>Break time</div>
       <h2 data-reveal>🐞 Squash a few bugs</h2>
-      <p class="section-sub" data-reveal>Click them before they escape. 30 seconds on the clock.</p>
+      <p class="section-sub" data-reveal>A little QA-style break: find the bugs before they escape. 30 seconds on the clock.</p>
       <div class="hunt-panel" data-reveal>
         <div class="hunt-hud">
           <div class="hunt-stats">
@@ -640,7 +692,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;}
           <div class="pipe-dot"></div>
           <div class="pipe-head"><div class="pipe-role">Senior Automation Test Engineer</div><div class="pipe-time">Sep 2023 — Present</div></div>
           <div class="pipe-org">Wipro Limited — Client: BT Group, Belfast, UK</div>
-          <p class="pipe-desc">Built modular frameworks (Robot Framework, Selenium, Cypress, Cucumber BDD) for AWS-integrated broadband systems. Cut manual testing effort by 50% while sustaining zero-defect production delivery. Received BT Group's Inspiring Performance Award.</p>
+          <p class="pipe-desc">Built modular frameworks (Robot Framework, Selenium, Cypress, Cucumber BDD) for AWS-integrated broadband systems. Cut manual testing effort by 50% while supporting zero-escape quality gates across the automated release scope. Received BT Group's Inspiring Performance Award.</p>
         </div>
         <div class="pipe-item" data-reveal>
           <div class="pipe-dot"></div>
@@ -745,7 +797,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;}
 <footer>
   <div class="wrap foot-row">
     <span>© 2026 Akash Mishra</span>
-    <span>Made with color, coffee, and zero flaky assertions</span>
+    <span>Made with color, coffee, and deterministic assertions</span>
   </div>
 </footer>
 
@@ -898,7 +950,7 @@ const consoleScript = [
   {t:'<span class="cmd">$ npx test-runner run --suite=career</span>', d:350},
   {t:'▸ built_cloud_api_framework_aws ..... <span class="pass">PASS</span>', d:420},
   {t:'▸ reduced_manual_effort_50pct ....... <span class="pass">PASS</span>', d:420},
-  {t:'▸ zero_defect_prod_delivery ......... <span class="pass">PASS</span>', d:420},
+  {t:'▸ release_quality_gate .............. <span class="pass">PASS</span>', d:420},
   {t:'▸ debugged_flaky_ci_pipeline ........ <span class="warn">FLAKY→FIXED</span>', d:500},
   {t:'<br>✔ 4 passed · 0 failed · 5+ years experience', d:0},
 ];
